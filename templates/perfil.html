@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='CSS/perfil.css') }}">
+    <title>Document</title>
+</head>
+<body>
+    <div id="perfil" class="hidden">
+  <h2>Perfil</h2>
+
+  <div class="card">
+    <label>Nombre:</label>
+    <input type="text" placeholder="Tu nombre">
+
+    <label>Email:</label>
+    <input type="email" placeholder="Tu correo">
+
+    <label>Dirección:</label>
+    <input type="text" placeholder="Dirección de entrega">
+
+    <button class="btn">Guardar cambios</button>
+  </div>
+</div>
+</body>
+</html>

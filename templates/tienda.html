@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Publicación</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='CSS/tienda.css') }}">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <form action="/guardar_publicacion" method="POST" class="formulario">
+
+            <h1>Nueva Publicación</h1>
+
+            <!-- Tipo -->
+            <div class="grupo">
+                <label>Tipo de Residuo</label>
+
+                <select name="tipo_residuo" required>
+                    <option value="">Seleccionar...</option>
+                    <option value="organico">Frutas</option>
+                    <option value="plastico">Verduras</option>
+                 
+                </select>
+            </div>
+
+            <!-- Cantidad -->
+            <div class="grupo">
+                <label>Cantidad</label>
+
+                <input
+                    type="text"
+                    name="cantidad"
+                    placeholder="ej: 20 kg, 5 cajas, etc."
+                    required>
+            </div>
+
+            <!-- Tiempo -->
+            <div class="grupo">
+                <label>Tiempo de Vida Aproximado</label>
+
+                <input
+                    type="text"
+                    name="tiempo"
+                    placeholder="ej: 1-2 días, Mismo día, etc."
+                    required>
+            </div>
+
+            <!-- Ubicación -->
+            <div class="grupo">
+                <label>Ubicación</label>
+
+                <input
+                    type="text"
+                    name="ubicacion"
+                    value="Tijuana"
+                    required>
+            </div>
+
+            <!-- Precio -->
+            <div class="grupo">
+                <label>Precio</label>
+
+                <input
+                    type="text"
+                    name="precio"
+                    placeholder="ej: Gratis, $50/kg, etc."
+                    required>
+            </div>
+
+            <!-- Botón -->
+            <button type="submit" class="btn">
+                Publicar
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

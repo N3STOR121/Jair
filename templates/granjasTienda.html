@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='CSS/granjaTinda.css') }}">
+    <title>Document</title>
+</head>
+<body>
+<div class="navbar">
+  <h2>Marketplace Granjas</h2>
+  <div class="menu">
+    <button onclick="cambiarPagina('inicio')">Inicio</button>
+    <button onclick="cambiarPagina('compras')">Compras</button>
+    <button onclick="cambiarPagina('perfil')">Perfil</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="search">
+    <input type="text" id="busqueda" placeholder="Buscar productos..." onkeyup="filtrar()">
+  </div>
+
+  <!-- INICIO -->
+  <div id="inicio">
+    <div class="grid" id="productos"></div>
+  </div>
+
+  <!-- COMPRAS -->
+  <div id="compras" class="hidden">
+    <h2>Tus compras</h2>
+    <p>Aquí aparecerán tus pedidos.</p>
+  </div>
+
+  <!-- PERFIL (te faltaba este) -->
+  <div id="perfil" class="hidden">
+    <h2>Perfil</h2>
+    <p>Configura tu cuenta.</p>
+  </div>
+</div>
+</body>
+</html>

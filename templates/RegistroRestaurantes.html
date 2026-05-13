@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='CSS/registro.css') }}">
+
+    <!-- Iconos -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <form action="/guardar_usuario" method="POST" class="formulario">
+
+            <h1>Crear Cuenta</h1>
+
+            <!-- Tipo de usuario -->
+            <div class="grupo">
+                <label>Tipo de Usuario</label>
+
+                <div class="tipos">
+
+                    <label class="tipo-card">
+                        <input type="radio" name="rol" value="restaurante" required>
+
+                        <div class="card">
+                            <i class="fa-solid fa-store"></i>
+                            <span>Restaurante</span>
+                        </div>
+                    </label>
+
+                    <label class="tipo-card">
+                        <input type="radio" name="rol" value="granja" required>
+
+                        <div class="card">
+                            <i class="fa-solid fa-tractor"></i>
+                            <span>Granja/Rancho</span>
+                        </div>
+                    </label>
+
+                </div>
+            </div>
+
+            <!-- Nombre -->
+            <div class="grupo">
+                <label>Nombre</label>
+
+                <input
+                    type="text"
+                    name="nombre"
+                    placeholder="Nombre del establecimiento"
+                    required>
+            </div>
+
+            <!-- Correo -->
+            <div class="grupo">
+                <label>Correo Electrónico</label>
+
+                <input
+                    type="email"
+                    name="correo"
+                    placeholder="correo@ejemplo.com"
+                    required>
+            </div>
+
+            <!-- Password -->
+            <div class="grupo">
+                <label>Contraseña</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Mínimo 6 caracteres"
+                    minlength="6"
+                    required>
+            </div>
+
+            <!-- Ubicación -->
+            <div class="grupo">
+                <label>Ubicación</label>
+
+                <input
+                    type="text"
+                    name="ubicacion"
+                    placeholder="Ciudad, Estado"
+                    required>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="grupo">
+                <label>Teléfono</label>
+
+                <input
+                    type="tel"
+                    name="telefono"
+                    placeholder="123-456-7890"
+                    required>
+            </div>
+
+            <!-- Botón -->
+            <button type="submit" class="btn">
+                Registrar
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

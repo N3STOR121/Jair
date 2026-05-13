@@ -1,0 +1,74 @@
+/* Contenedor principal */
+.contenedor{
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Tarjeta */
+.card{
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+
+    transition: all 0.3s ease;
+    border: 1px solid #e5e5e5;
+}
+
+/* Efecto hover */
+.card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+/* Título */
+.card h3{
+    font-size: 1.5rem;
+    color: #1e293b;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #22c55e;
+    padding-bottom: 8px;
+}
+
+/* Texto */
+.card p{
+    font-size: 1rem;
+    color: #475569;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+/* Labels */
+.card b{
+    color: #111827;
+}
+
+/* Precio */
+.precio{
+    margin-top: 18px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #16a34a;
+    text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 600px){
+    .contenedor{
+        padding: 10px;
+    }
+
+    .card{
+        padding: 18px;
+    }
+
+    .card h3{
+        font-size: 1.3rem;
+    }
+}
