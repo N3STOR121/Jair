@@ -14,17 +14,34 @@
 
         <form action="/guardar_publicacion" method="POST" class="formulario">
 
-            <h1>Nueva Publicación</h1>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h1>Nueva Publicación</h1>
+                <a href="/logout" style="background:#e74c3c; color:#fff; padding:8px 16px; border-radius:6px; text-decoration:none; font-weight:bold;">Cerrar Sesión</a>
+            </div>
+
+            <!-- Restaurante -->
+            <div class="grupo">
+                <label>Nombre del Restaurante</label>
+
+                <input
+                    type="text"
+                    name="restaurante"
+                    placeholder="Nombre de tu restaurante"
+                    required>
+            </div>
 
             <!-- Tipo -->
             <div class="grupo">
                 <label>Tipo de Residuo</label>
 
-                <select name="tipo_residuo" required>
+                <select name="residuo" required>
                     <option value="">Seleccionar...</option>
                     <option value="organico">Frutas</option>
                     <option value="plastico">Verduras</option>
-                 
+                    <option value="comida_sobrante">Comida sobrante</option>
+                    <option value="cascara_huevo">Cáscaras de huevo</option>
+                    <option value="cafe">Residuos de café</option>
+                    <option value="pan">Pan y repostería</option>
                 </select>
             </div>
 
@@ -76,6 +93,10 @@
             <button type="submit" class="btn">
                 Publicar
             </button>
+
+            <a href="/publicaciones" class="btn" style="text-align:center; text-decoration:none; display:block; margin-top:10px;">
+                Ver Publicaciones
+            </a>
 
         </form>
 

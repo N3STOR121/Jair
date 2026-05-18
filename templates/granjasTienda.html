@@ -1,43 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='CSS/granjaTinda.css') }}">
-    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/granjaTinda.css') }}">
+    <title>Marketplace Granjas</title>
 </head>
 <body>
+
 <div class="navbar">
   <h2>Marketplace Granjas</h2>
   <div class="menu">
-    <button onclick="cambiarPagina('inicio')">Inicio</button>
-    <button onclick="cambiarPagina('compras')">Compras</button>
-    <button onclick="cambiarPagina('perfil')">Perfil</button>
+    <button onclick="window.location.href='/marketplace'">Inicio</button>
+    <button onclick="window.location.href='/carrito'">Compras 🛒</button>
+    <button onclick="window.location.href='/perfil'">Perfil</button>
+    <button onclick="window.location.href='/logout'" style="background-color:#c0392b; color:#fff; border:2px solid #922b21;">Cerrar Sesión</button>
   </div>
 </div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
 
 <div class="container">
-  <div class="search">
-    <input type="text" id="busqueda" placeholder="Buscar productos..." onkeyup="filtrar()">
-  </div>
-
-  <!-- INICIO -->
-  <div id="inicio">
-    <div class="grid" id="productos"></div>
-  </div>
-
-  <!-- COMPRAS -->
-  <div id="compras" class="hidden">
-    <h2>Tus compras</h2>
-    <p>Aquí aparecerán tus pedidos.</p>
-  </div>
-
-  <!-- PERFIL (te faltaba este) -->
-  <div id="perfil" class="hidden">
-    <h2>Perfil</h2>
-    <p>Configura tu cuenta.</p>
+  <div class="grid" id="productos">
+    {% for pub in publicaciones %}
+    <div class="card"
+         data-restaurante="{{ pub[1]|lower }}"
+         data-residuo="{{ pub[2]|lower }}"
+         data-ubicacion="{{ pub[4]|lower }}">
+      <h3>{{ pub[2] }}</h3>
+      <p><strong>Restaurante:</strong> {{ pub[1] }}</p>
+      <p><strong>Cantidad:</strong> {{ pub[3] }} kg</p>
+      <p><strong>Ubicacion:</strong> {{ pub[4] }}</p>
+      <p><strong>Precio:</strong> ${{ pub[5] }}</p>
+      <form action="/agregar_carrito/{{ pub[0] }}" method="POST">
+        <button type="submit" class="btn-carrito">Agregar al carrito</button>
+      </form>
+    </div>
+    {% else %}
+    <p>No hay publicaciones disponibles.</p>
+    {% endfor %}
   </div>
 </div>
+
 </body>
 </html>

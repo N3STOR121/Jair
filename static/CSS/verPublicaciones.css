@@ -1,74 +1,159 @@
+/* Importar tipografía */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f9f4; /* Tono verde muy claro y fresco */
+    color: #333;
+}
+
 /* Contenedor principal */
-.contenedor{
+.contenedor {
     width: 100%;
     max-width: 1200px;
     margin: 40px auto;
     padding: 20px;
+}
 
+/* Cabecera */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #a5d6a7;
+}
+
+.header-container h1 {
+    color: #2e7d32;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+/* Botón de nueva publicación */
+.btn-nueva {
+    background: #2e7d32;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-nueva:hover {
+    background: #1b5e20;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(46, 125, 50, 0.3);
+}
+
+/* Grid de tarjetas */
+.cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
 }
 
 /* Tarjeta */
-.card{
+.card {
     background: #ffffff;
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     transition: all 0.3s ease;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e8f5e9;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 /* Efecto hover */
-.card:hover{
-    transform: translateY(-6px);
-    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(46, 125, 50, 0.15);
+    border-color: #c8e6c9;
 }
 
-/* Título */
-.card h3{
-    font-size: 1.5rem;
-    color: #1e293b;
+/* Título de la tarjeta */
+.card h3 {
+    font-size: 1.4rem;
+    color: #1b5e20;
     margin-bottom: 15px;
-    border-bottom: 2px solid #22c55e;
-    padding-bottom: 8px;
+    font-weight: 600;
 }
 
-/* Texto */
-.card p{
-    font-size: 1rem;
-    color: #475569;
-    margin: 10px 0;
-    line-height: 1.5;
+/* Contenido de texto */
+.card-content p {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 8px 0;
+    line-height: 1.4;
 }
 
-/* Labels */
-.card b{
-    color: #111827;
+.card-content b {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+/* Pie de tarjeta (Precio y Botón) */
+.card-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #c8e6c9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 /* Precio */
-.precio{
-    margin-top: 18px;
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: #16a34a;
-    text-align: right;
+.precio {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #388e3c;
+}
+
+/* Botón Eliminar */
+.btn-eliminar {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-eliminar:hover {
+    background: #c62828;
+    color: white;
+    border-color: #c62828;
 }
 
 /* Responsive */
-@media (max-width: 600px){
-    .contenedor{
-        padding: 10px;
+@media (max-width: 600px) {
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .contenedor {
+        margin: 20px auto;
+        padding: 15px;
     }
 
-    .card{
-        padding: 18px;
-    }
-
-    .card h3{
-        font-size: 1.3rem;
+    .card {
+        padding: 20px;
     }
 }

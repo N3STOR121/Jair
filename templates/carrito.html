@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/granjaTinda.css') }}">
+    <title>Carrito de Compras</title>
+</head>
+<body>
+
+<div class="navbar">
+  <h2>Carrito de Compras</h2>
+  <div class="menu">
+    <button onclick="window.location.href='/marketplace'">Inicio</button>
+    <button onclick="window.location.href='/carrito'">Compras 🛒</button>
+    <button onclick="window.location.href='/perfil'">Perfil</button>
+    <button onclick="window.location.href='/logout'" style="background-color:#c0392b; color:#fff; border:2px solid #922b21;">Cerrar Sesión</button>
+  </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="container">
+  {% if items %}
+  <div class="carrito-tabla">
+    <table>
+      <thead>
+        <tr>
+          <th>Residuo</th>
+          <th>Restaurante</th>
+          <th>Cantidad</th>
+          <th>Ubicacion</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item[2] }}</td>
+          <td>{{ item[1] }}</td>
+          <td>{{ item[3] }} kg</td>
+          <td>{{ item[4] }}</td>
+          <td>${{ item[5] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="carrito-total">
+      <p><strong>Total: ${{ "%.2f"|format(total) }}</strong></p>
+    </div>
+
+    <form action="/pagar" method="POST">
+      <button type="submit" class="btn-pagar">Pagar</button>
+    </form>
+  </div>
+  {% else %}
+  <div class="carrito-vacio">
+    <p>Tu carrito esta vacio.</p>
+    <button onclick="window.location.href='/marketplace'" class="btn-pagar">Ir al Marketplace</button>
+  </div>
+  {% endif %}
+</div>
+
+</body>
+</html>

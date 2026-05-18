@@ -1,45 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <link rel="stylesheet"
-    href="{{ url_for('static', filename='CSS/verPublicaciones.css') }}">
-    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/verPublicaciones.css') }}">
+    <title>Mis Publicaciones - ProyectoEco</title>
 </head>
 <body>
-  <div class="contenedor">
+    <div class="contenedor">
+        <header class="header-container">
+            <h1>Publicaciones</h1>
+            <a href="/publicar" class="btn-nueva">+ Nueva Publicación</a>
+        </header>
 
-{% for p in publicaciones %}
+        <div class="cards-grid">
+            {% for p in publicaciones %}
+            <div class="card">
+                <h3>{{ p[1] }}</h3>
+                
+                <div class="card-content">
+                    <p><b>Residuo:</b> {{ p[2] }}</p>
+                    <p><b>Cantidad:</b> {{ p[3] }}</p>
+                    <p><b>Ubicación:</b> {{ p[4] }}</p>
+                </div>
 
-<div class="card">
+                <div class="card-footer">
+                    <p class="precio">${{ p[5] }}</p>
 
-    <h3>{{ p[1] }}</h3>
-
-    <p>
-        <b>Residuo:</b>
-        {{ p[2] }}
-    </p>
-
-    <p>
-        <b>Cantidad:</b>
-        {{ p[3] }}
-    </p>
-
-    <p>
-        <b>Ubicación:</b>
-        {{ p[4] }}
-    </p>
-
-    <p class="precio">
-        ${{ p[5] }}
-    </p>
-
-</div>
-
-{% endfor %}
-
-</div>
-  
+                    <form action="/eliminar_publicacion/{{ p[0] }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar esta publicación?');">
+                        <button type="submit" class="btn-eliminar">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                              <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                              <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                            </svg>
+                            Eliminar
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
 </body>
 </html>

@@ -1,3 +1,4 @@
+/* RESET */
 *{
     margin: 0;
     padding: 0;
@@ -5,6 +6,7 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* BODY */
 body{
     background: #edf7ef;
     display: flex;
@@ -17,104 +19,128 @@ body{
 /* CONTENEDOR */
 .contenedor{
     width: 100%;
-    max-width: 620px;
+    max-width: 650px;
 }
 
 /* FORMULARIO */
 .formulario{
-    background: #fff;
-    padding: 35px;
-    border-radius: 10px;
-    border-left: 6px solid #d9f0dc;
-    border-right: 6px solid #d9f0dc;
+    background: #ffffff;
+    padding: 38px;
+    border-radius: 18px;
+
+    border-left: 6px solid #9fd6a5;
+    border-right: 6px solid #9fd6a5;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
 }
 
 /* TITULO */
-h1{
+.formulario h1{
     font-size: 42px;
     color: #1f2937;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
     font-weight: bold;
 }
 
 /* GRUPOS */
 .grupo{
-    margin-bottom: 22px;
+    margin-bottom: 24px;
 }
 
+/* LABELS */
 .grupo label{
     display: block;
+    margin-bottom: 10px;
+
     font-size: 14px;
     font-weight: 600;
     color: #4b5563;
-    margin-bottom: 10px;
 }
 
 /* INPUTS */
 input{
     width: 100%;
     height: 56px;
+
     border: 1px solid #d1d5db;
     border-radius: 14px;
+
     padding: 0 16px;
+
     font-size: 15px;
     color: #111827;
+
     outline: none;
     transition: 0.3s;
     background: white;
 }
 
+/* PLACEHOLDER */
 input::placeholder{
     color: #9ca3af;
 }
 
+/* FOCUS */
 input:focus{
-    border-color: #9fd6a5;
-    box-shadow: 0 0 0 3px rgba(159,214,165,0.25);
+    border-color: #7cc48a;
+    box-shadow: 0 0 0 4px rgba(124,196,138,0.20);
 }
 
-/* TARJETAS */
+/* TIPOS */
 .tipos{
     display: flex;
-    gap: 16px;
+    gap: 18px;
 }
 
+/* CARD */
 .tipo-card{
     flex: 1;
 }
 
+/* OCULTAR RADIO */
 .tipo-card input{
     display: none;
 }
 
+/* DISEÑO CARD */
 .card{
+    height: 100px;
+
     border: 1px solid #d1d5db;
-    border-radius: 14px;
-    height: 95px;
+    border-radius: 16px;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 
+    background: white;
+
     cursor: pointer;
     transition: 0.3s;
-    background: #fff;
 }
 
+/* ICONO */
 .card i{
-    font-size: 26px;
+    font-size: 28px;
     color: #9ca3af;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
+/* TEXTO */
 .card span{
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     color: #111827;
 }
 
-/* EFECTO SELECCIONADO */
+/* HOVER CARD */
+.card:hover{
+    border-color: #9fd6a5;
+    transform: translateY(-2px);
+}
+
+/* CARD SELECCIONADA */
 .tipo-card input:checked + .card{
     border: 2px solid #7cc48a;
     background: #f3fff5;
@@ -124,37 +150,89 @@ input:focus{
     color: #7cc48a;
 }
 
-/* BOTON */
+/* BOTONES */
+.botones{
+    margin-top: 28px;
+}
+
+/* BOTON PRINCIPAL */
 .btn{
     width: 100%;
     height: 56px;
+
     border: none;
     border-radius: 14px;
+
     background: #7cc48a;
     color: white;
+
     font-size: 16px;
     font-weight: bold;
+
     cursor: pointer;
     transition: 0.3s;
-    margin-top: 10px;
 }
 
+/* HOVER */
 .btn:hover{
     background: #68b577;
+}
+
+/* BOTONES ABAJO */
+.acciones-secundarias{
+    display: flex;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+/* BOTON SECUNDARIO */
+.btn-secundario{
+    flex: 1;
+    height: 52px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 14px;
+
+    background: white;
+    color: #374151;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* HOVER SECUNDARIO */
+.btn-secundario:hover{
+    background: #f3f4f6;
+    border-color: #9fd6a5;
+    color: #111827;
 }
 
 /* RESPONSIVE */
 @media(max-width: 600px){
 
     .formulario{
-        padding: 25px;
+        padding: 26px;
     }
 
     .tipos{
         flex-direction: column;
     }
 
-    h1{
+    .acciones-secundarias{
+        flex-direction: column;
+    }
+
+    .formulario h1{
         font-size: 34px;
     }
+
 }
