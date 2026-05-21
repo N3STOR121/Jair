@@ -8,11 +8,11 @@
     <title>Document</title>
 </head>
 <body>
-    <body>
-
   <div class="login-box">
     <h1>Iniciar Sesión</h1>
-
+    {% if error %}
+      <p class="error" style="color: red;">{{ error }}</p>
+    {% endif %}
     <form action="/login" method="post">
       <label>Usuario:</label>
       <input type="text" name = "correo"required >
@@ -28,7 +28,5 @@
       <a href="/registro">Registrar</a>
     </div>
   </div>
-
-</body>
 </body>
 </html>

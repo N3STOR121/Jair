@@ -1,0 +1,36 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Base de datos local (si es solo de desarrollo)
+instance/
+*.db
+*.sqlite3
+
+# Python compilado
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Variables de entorno y secretos
+.env
+.env.local
+*.env
+
+# Sistema operativo
+.DS_Store        # Mac
+Thumbs.db        # Windows
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Distribución / build
+dist/
+build/
+*.egg-info/

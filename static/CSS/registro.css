@@ -28,8 +28,7 @@ body{
     padding: 38px;
     border-radius: 18px;
 
-    border-left: 6px solid #9fd6a5;
-    border-right: 6px solid #9fd6a5;
+    border: 6px solid #9fd6a5;
 
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
 }

@@ -1,58 +1,71 @@
 from flask import Flask, render_template, request, redirect, session, flash
-#import mysql.connector
-import pyodbc
+from flask_sqlalchemy import SQLAlchemy
+
 app = Flask(__name__)
+
 app.secret_key = "proyectoeco_secret"
+#Configuración inicial de la base de datos bro, no se te olviden estas lineas#
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///marketplace.db"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-#Conexion a la base de datos 
-db = pyodbc.connect(
-    r"DRIVER={SQL Server};"
-    r"SERVER=5J9B6J3-L4\SQLEXPRESS;"
-    r"DATABASE=MarcketPlace;"
-    r"Trusted_Connection=yes;"
-)
+# Inicialización: 
+db = SQLAlchemy(app)
 
-cursor = db.cursor()
-#Inicio de la pagina web 
+# ===================
+# Modelos
+# ===================
+
+class Usuario(db.Model):
+    __tablename__= "usuarios"
+    id = db.Column(db.Integer, primary_key=True)
+    nombre = db.Column(db.String(100))
+    correo = db.Column(db.String(100), unique=True)
+    password = db.Column(db.String(100))
+    rol = db.Column(db.String(100))
+
+class Publicaciones(db.Model):
+    __tablename__= "publicaciones"
+    id = db.Column(db.Integer, primary_key=True)
+    restaurante = db.Column(db.String(100))
+    residuo = db.Column(db.String(100))
+    cantidad = db.Column(db.String(50))
+    ubicacion = db.Column(db.String(100))
+    precio = db.Column(db.String(50))
+    
+with app.app_context():
+    db.create_all()
+
+#Inicio de la pagina web (Rutas)
+
+@app.route('/')
 @app.route('/index')
 def index():
     return render_template('index.html')
-
+ #login
 @app.route("/login", methods=["POST"])
 def iniciar_sesion():
 
     correo = request.form["correo"]
     password = request.form["password"]
-
-    sql = """
-    SELECT id, nombre, correo, [password], rol
-    FROM usuarios
-    WHERE correo = ? AND [password] = ?
-    """
-
-    cur = db.cursor()
-    cur.execute(sql, (correo, password))
-
-    usuario = cur.fetchone()
-
+    
+    usuario = Usuario.query.filter_by(
+        correo=correo,
+        password=password
+        ).first()
+    
     if usuario:
-
-        rol = usuario[4]
-
-        # RESTAURANTE
-        if rol == "restaurante":
-
+        
+        session["usuario_id"] = usuario.id
+        session["rol"] = usuario.rol
+        
+        if usuario.rol == "restaurante":
             return redirect("/publicar")
-
-        # GRANJA
-        elif rol == "granja":
-
+        
+        elif usuario.rol == "granja":
             return redirect("/marketplace")
-
-    else:
-
-        return "Correo o contraseña incorrectos"
-
+        
+    return render_template("index.html", error="Correo o contraseña incorrectos") 
+        
 
 
 
@@ -65,19 +78,28 @@ def registro():
 @app.route("/guardar_usuario", methods=["POST"])
 def guardar_usuario():
     nombre = request.form["nombre"]
+    
     correo = request.form["correo"]
+    
     contra = request.form["password"]
+    
     rol = request.form["rol"]
 
-    sql = """
-    INSERT INTO usuarios(id, nombre, correo, [password], rol)
-    VALUES(COALESCE((SELECT MAX(id) FROM usuarios), 0)+1, ?,?,?,?)
-    """
-
-    valores = (nombre, correo, contra, rol)
-    cur = db.cursor()
-    cur.execute(sql, valores)
-    db.commit()
+    existe = Usuario.query.filter_by(correo=correo).first()
+    
+    if existe:
+        return "El correo ya ha sido registrado"
+    
+    nuevo_usuario = Usuario(
+        nombre=nombre,
+        correo=correo,
+        password=contra,
+        rol=rol
+    )
+    
+    db.session.add(nuevo_usuario)
+    
+    db.session.commit()
 
     return redirect("/")
 
@@ -90,35 +112,32 @@ def publicar():
 @app.route("/guardar_publicacion", methods = ["POST"])
 def guardar_publicacion(): 
     restaurante = request.form["restaurante"]
+    
     residuo = request.form["residuo"]
+    
     cantidad = request.form["cantidad"]
+    
     ubicacion = request.form["ubicacion"]
+    
     precio = request.form["precio"]
-
-    sql = """
-    INSERT INTO publicaciones 
-    (id, restaurante, residuo, cantidad, ubicacion, precio)
-
-    VALUES(COALESCE((SELECT MAX(id) FROM publicaciones), 0)+1, ?,?,?,?,?)
-    """
-    valores = (
-        restaurante,
-        residuo,
-        cantidad,
-        ubicacion, 
-        precio,
+    
+    nueva_publicacion = Publicaciones(
+        restaurante=restaurante,
+        residuo=residuo,
+        cantidad=cantidad,
+        ubicacion=ubicacion, 
+        precio=precio,
     )
 
-    cursor.execute(sql, valores)
-    db.commit()
+    db.session.add(nueva_publicacion)
+    db.session.commit()
 
     return redirect("/publicaciones")
 
 #Ver publicaciones 
 @app.route("/publicaciones")
 def publicaciones(): 
-    cursor.execute("SELECT * FROM publicaciones")
-    publicaciones = cursor.fetchall()
+    publicaciones = Publicaciones.query.all()
 
     return render_template(
         "verPublicaciones.html",
@@ -128,22 +147,17 @@ def publicaciones():
 #Eliminar publicacion
 @app.route("/eliminar_publicacion/<int:id>", methods=["POST"])
 def eliminar_publicacion(id):
-    cur = db.cursor()
-    cur.execute("DELETE FROM publicaciones WHERE id = ?", (id,))
-    db.commit()
+    publicacion = Publicaciones.query.get(id)
+    if publicacion:
+        db.session.delete(publicacion)
+        db.session.commit()
     return redirect("/publicaciones")
-
-#Cerrar sesion
-@app.route("/logout")
-def logout():
-    session.clear()
-    return redirect("/")
 
 #Marketplace para granjas
 @app.route("/marketplace")
 def marketplace():
-    cursor.execute("SELECT * FROM publicaciones")
-    publicaciones = cursor.fetchall()
+    publicaciones = Publicaciones.query.all()
+    
     return render_template("granjasTienda.html", publicaciones=publicaciones)
 
 #Agregar al carrito
@@ -162,14 +176,15 @@ def agregar_carrito(id):
 def carrito():
     ids = session.get("carrito", [])
     items = []
-    if ids:
-        cur = db.cursor()
-        for pub_id in ids:
-            cur.execute("SELECT * FROM publicaciones WHERE id = ?", (pub_id,))
-            pub = cur.fetchone()
-            if pub:
-                items.append(pub)
-    total = sum(float(item[5]) for item in items)
+    for pub_id in ids:
+        
+        publicaciones = Publicaciones.query.get(pub_id)
+        
+        if publicaciones:
+            items.append(publicaciones)
+            
+    total = sum(float(item.precio) for item in items)
+    
     return render_template("carrito.html", items=items, total=total)
 
 #Pagar
@@ -189,9 +204,11 @@ def compras():
 def perfil():
     return render_template("perfil.html")
 
-@app.route("/")
-def inicio(): 
-    return render_template("index.html") 
+#Cerrar sesion
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect("/")
 
 if __name__ == '__main__':
     app.run(debug=True)
